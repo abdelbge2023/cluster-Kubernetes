@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Installation Kubernetes – Résolution pédagogique</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f9;
+            padding: 30px 20px;
+            color: #1a2b4c;
+        }
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 35px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 20, 50, 0.10);
+        }
+        h1 {
+            font-size: 28px;
+            border-left: 6px solid #1e6fd9;
+            padding-left: 15px;
+            margin-bottom: 6px;
+            color: #0f1e3a;
+        }
+        .sub {
+            color: #4a5f7a;
+            margin-bottom: 30px;
+            font-size: 16px;
+            padding-left: 21px;
+        }
+        h2 {
+            margin-top: 40px;
+            font-size: 22px;
+            border-bottom: 2px solid #dce5ef;
+            padding-bottom: 8px;
+            color: #0f1e3a;
+        }
+        h3 {
+            margin-top: 28px;
+            font-size: 18px;
+            color: #1a2b4c;
+        }
+        p, li {
+            line-height: 1.75;
+            font-size: 15px;
+            color: #1a2b4c;
+        }
+        ul, ol {
+            padding-left: 25px;
+            margin: 12px 0;
+        }
+        code {
+            background: #e9eff7;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #0f1e3a;
+        }
+
+        pre {
+            background: #f6f8fa;
+            color: #24292f;
+            padding: 18px 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 14px;
+            margin: 16px 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-left: 4px solid #1e6fd9;
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+        }
+        .comment {
+            color: #6a737d;
+            font-style: italic;
+        }
+        .output {
+            background: #e2f0e2;
+            border-left: 4px solid #1e8a3a;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #0f2a1a;
+            border-radius: 4px;
+        }
+        .why {
+            background: #fef8e7;
+            border-left: 4px solid #d48c2c;
+            padding: 14px 18px;
+            margin: 14px 0;
+            border-radius: 6px;
+            color: #1a2b4c;
+        }
+        .why strong {
+            color: #b84d1a;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 20px 0;
+        }
+        .card {
+            background: #f7faff;
+            border: 1px solid #d6dfeb;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .card h4 {
+            color: #0f1e3a;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+        .card ul {
+            margin: 4px 0 0 0;
+        }
+
+        .glossary {
+            background: #f0f6fd;
+            padding: 22px 26px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 1px solid #d6dfeb;
+        }
+        .glossary dt {
+            font-weight: 700;
+            color: #0f1e3a;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+        .glossary dd {
+            margin-left: 22px;
+            margin-bottom: 6px;
+            color: #1a2b4c;
+        }
+        .badge {
+            display: inline-block;
+            background: #1e6fd9;
+            color: #fff;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .schema-container {
+            background: #ffffff;
+            border: 1px solid #dce5ef;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 24px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .schema-container h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #0f1e3a;
+            font-size: 17px;
+        }
+        .schema-container svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 700px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .container { padding: 18px 16px; }
+        }
+
+        .footer {
+            margin-top: 45px;
+            text-align: center;
+            color: #7a8aa5;
+            border-top: 1px solid #dce5ef;
+            padding-top: 22px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>📘 TP Installation d'un cluster Kubernetes</h1>
+    <p class="sub">Résolution pédagogique – Debian 12 – Adapté aux IP 192.168.0.10x</p>
+
+    <!-- ============================================================ -->
+    <h2>1. Objectifs pédagogiques</h2>
+    <p>
+        Ce TP a pour but de vous faire installer un cluster Kubernetes fonctionnel
+        sur trois machines virtuelles (un master et deux workers). Au-delà de la
+        simple exécution de commandes, nous allons <strong>expliquer chaque étape</strong>,
+        justifier les choix techniques et définir les concepts clés.
+    </p>
+    <ul>
+        <li>Comprendre l'architecture d'un cluster (Control Plane vs Workers).</li>
+        <li>Maîtriser l'installation de Docker, containerd, kubeadm, kubelet et kubectl.</li>
+        <li>Configurer le réseau (CNI Flannel) et le Dashboard.</li>
+        <li>Savoir diagnostiquer les erreurs courantes.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2>2. Architecture du cluster</h2>
+
+    <!-- Schéma 1 : Architecture générale (corrigé) -->
+    <div class="schema-container">
+        <h3>📊 Schéma de l'architecture Kubernetes</h3>
+        <div class="mermaid">
+            graph TD
+                User((👤 Utilisateur))
+                User --> API[API Server :6443]
+                API --> etcd[(etcd)]
+                API --> Scheduler[Scheduler]
+                API --> CM[Controller Manager]
+
+                subgraph ControlPlane[🧠 Control Plane - k8s01]
+                    API
+                    etcd
+                    Scheduler
+                    CM
+                end
+
+                subgraph Workers[💪 Workers]
+                    W1[k8s01-worker1]
+                    W2[k8s01-worker2]
+                end
+
+                API --> W1
+                API --> W2
+                W1 --> Pods1[📦 Pods]
+                W2 --> Pods2[📦 Pods]
+        </div>
+        <p style="font-size:13px; color:#4a5f7a; margin-top:6px;">
+            ⚡ Le <strong>Control Plane</strong> gère le cluster. Les <strong>Workers</strong> exécutent les applications (Pods).
+        </p>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h4>🧠 Control Plane (Master)</h4>
+            <ul>
+                <li><strong>API Server</strong> : point d'entrée de toutes les requêtes.</li>
+                <li><strong>etcd</strong> : base de données clé-valeur (état du cluster).</li>
+                <li><strong>Scheduler</strong> : affecte les Pods aux nœuds.</li>
+                <li><strong>Controller Manager</strong> : supervise les contrôleurs (Deployments, etc.).</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h4>💪 Workers (Nœuds de travail)</h4>
+            <ul>
+                <li><strong>kubelet</strong> : agent qui exécute les Pods.</li>
+                <li><strong>kube-proxy</strong> : gère les règles de réseau (services).</li>
+                <li><strong>Container Runtime</strong> : exécute les conteneurs (containerd).</li>
+            </ul>
+        </div>
+    </div>
+    <div class="why">
+        <strong>📌 Pourquoi 3 machines ?</strong> Le master est dédié au contrôle, les workers exécutent les applications. Cela permet de séparer les responsabilités et d'isoler les ressources critiques.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>3. Prérequis matériels et logiciels</h2>
+    <ul>
+        <li><strong>VMware Player</strong> (ou Pro) – 3 VMs.</li>
+        <li><strong>Debian 12 (bookworm)</strong> netinstall.</li>
+        <li><strong>2 vCPU</strong> (idéalement 4), <strong>4 Go RAM</strong>, <strong>20 Go disque</strong> (1 partition, <strong>PAS DE SWAP</strong>).</li>
+        <li><strong>Réseau en bridge</strong> avec IP fixes :</li>
+        <ul>
+            <li>Master : <code>192.168.0.103</code> (k8s01)</li>
+            <li>Worker1 : <code>192.168.0.104</code> (k8s01-worker1)</li>
+            <li>Worker2 : <code>192.168.0.105</code> (k8s01-worker2)</li>
+        </ul>
+        <li><strong>Ports ouverts</strong> : 6443 (API), 2379-2380 (etcd), 10250 (kubelet), etc.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2>4. Installation de Debian 12</h2>
+    <p>Lors de l'installation, sélectionnez :</p>
+    <ul>
+        <li><strong>serveur SSH</strong> et <strong>utilitaires usuels</strong>.</li>
+        <li>Pas d'interface graphique.</li>
+        <li>Désactiver le <strong>swap</strong> immédiatement (commande ci-dessous).</li>
+    </ul>
+    <pre># Désactiver le swap (permanent)
+swapoff -a
+sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab</pre>
+    <div class="why">
+        <strong>📖 Pourquoi désactiver le swap ?</strong> Kubernetes s'appuie sur les <code>cgroups</code> pour la gestion de la mémoire. La swap rend les calculs de mémoire imprévisibles et peut provoquer des <em>OOM Killer</em> mal placés.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>5. Configuration réseau</h2>
+    <p>Sur <strong>chaque machine</strong>, passez en IP fixe et éditez <code>/etc/hosts</code>.</p>
+    <pre># Exemple pour le master (k8s01)
+nano /etc/network/interfaces
+# Remplacer "dhcp" par :
+iface ens18 inet static
+address 192.168.0.103/24
+gateway 192.168.0.1
+
+# Éditer /etc/hosts
+nano /etc/hosts
+# Ajouter (et commenter la ligne 127.0.1.1) :
+192.168.0.103 k8s01.kubernetes.tp k8s01
+192.168.0.104 k8s01-worker1.kubernetes.tp k8s01-worker1
+192.168.0.105 k8s01-worker2.kubernetes.tp k8s01-worker2
+
+# Redémarrer le réseau
+reboot</pre>
+    <div class="why">
+        <strong>📖 Pourquoi /etc/hosts ?</strong> Kubernetes utilise les noms d'hôte pour les certificats TLS. Un fichier <code>hosts</code> bien configuré évite les problèmes de résolution DNS.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>6. Installation de Docker et containerd</h2>
+    <p>Sur <strong>toutes les VMs</strong>, installez le runtime conteneur.</p>
+    <pre># Ajouter la clé GPG Docker
+curl -fsSL https://download.docker.com/linux/debian/gpg -o docker.asc
+install -m 0755 -d /etc/apt/keyrings
+mv docker.asc /etc/apt/keyrings/
+chmod a+r /etc/apt/keyrings/docker.asc
+
+# Ajouter le dépôt
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
+https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
+| tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+apt-get update
+apt-get install -y docker-ce docker-ce-cli containerd.io
+
+# Désactiver AppArmor (peut interférer)
+systemctl stop apparmor && systemctl disable apparmor
+
+# Supprimer la config containerd par défaut (kubeadm la générera)
+rm -f /etc/containerd/config.toml
+systemctl restart containerd</pre>
+    <div class="why">
+        <strong>📖 Pourquoi Docker + containerd ?</strong> Kubernetes utilise l'interface CRI (Container Runtime Interface). containerd est le runtime recommandé, mais Docker fournit des outils utiles (<code>docker build</code>, <code>docker push</code>).
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>7. Installation de Kubernetes (kubeadm, kubelet, kubectl)</h2>
+    <p>Sur <strong>toutes les VMs</strong>, installez les binaires Kubernetes.</p>
+    <pre># Ajouter la clé GPG Kubernetes (v1.29)
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key | \
+gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+# Ajouter le dépôt
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+https://pkgs.k8s.io/core:/stable:/v1.29/deb/ /' \
+| tee /etc/apt/sources.list.d/kubernetes.list
+
+apt-get update
+apt-get install -y kubelet kubeadm kubectl
+apt-mark hold kubelet kubeadm kubectl
+
+# Modules noyau nécessaires
+cat <<EOF | tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+modprobe overlay
+modprobe br_netfilter
+
+# Paramètres sysctl
+cat <<EOF | tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward = 1
+EOF
+sysctl --system
+
+# Configurer le cgroup driver pour Docker
+echo '{"exec-opts": ["native.cgroupdriver=systemd"]}' > /etc/docker/daemon.json
+systemctl restart docker
+
+# Ignorer le swap pour kubelet
+echo "KUBELET_EXTRA_ARGS=\"--cgroup-driver=cgroupfs --fail-swap-on=false\"" > /etc/default/kubelet
+systemctl restart kubelet</pre>
+    <div class="why">
+        <strong>📖 Pourquoi ces paramètres ?</strong>
+        <ul>
+            <li><code>overlay</code> et <code>br_netfilter</code> : nécessaires pour le réseau des Pods.</li>
+            <li><code>net.ipv4.ip_forward=1</code> : permet le routage entre les interfaces réseau.</li>
+            <li><code>native.cgroupdriver=systemd</code> : rend le driver cohérent avec le système hôte.</li>
+        </ul>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>8. Initialisation du master (k8s01)</h2>
+    <p>Sur le master uniquement, initialisez le cluster.</p>
+    <pre>kubeadm init --control-plane-endpoint=192.168.0.103 \
+--pod-network-cidr=10.244.0.0/16 --upload-certs --v=5
+
+# Configurer kubeconfig
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+# Vérifier l'état (les nœuds seront "NotReady")
+kubectl get nodes</pre>
+    <div class="why">
+        <strong>📖 Explication des options :</strong>
+        <ul>
+            <li><code>--control-plane-endpoint</code> : IP fixe du master (certificats TLS).</li>
+            <li><code>--pod-network-cidr=10.244.0.0/16</code> : plage IP pour les Pods (Flannel l'utilise).</li>
+            <li><code>--upload-certs</code> : permet de joindre d'autres masters en partageant les certificats.</li>
+            <li><code>--v=5</code> : logs détaillés pour diagnostiquer les problèmes.</li>
+        </ul>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>9. Installation du réseau CNI (Flannel)</h2>
+    <p>Le réseau est indispensable pour que les Pods communiquent. Flannel est un CNI simple et efficace.</p>
+
+    <!-- Schéma 2 : Flannel (corrigé) -->
+    <div class="schema-container">
+        <h3>📊 Communication réseau avec Flannel</h3>
+        <div class="mermaid">
+            graph LR
+                subgraph Master[k8s01]
+                    API[API Server]
+                end
+                subgraph Worker1[k8s01-worker1]
+                    PodA[Pod A<br>10.244.1.2]
+                end
+                subgraph Worker2[k8s01-worker2]
+                    PodB[Pod B<br>10.244.2.2]
+                end
+
+                PodA -->|Flannel Overlay| PodB
+                API -->|kubeadm join| Worker1
+                API -->|kubeadm join| Worker2
+        </div>
+        <p style="font-size:13px; color:#4a5f7a; margin-top:6px;">
+            🌐 Flannel crée un réseau <strong>overlay</strong> (VXLAN) pour que les Pods communiquent entre eux, même sur des workers différents.
+        </p>
+    </div>
+
+    <pre># Installer Flannel
+kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+
+# Retirer le taint du master (pour autoriser les Pods sur le master, optionnel)
+kubectl taint nodes --all node-role.kubernetes.io/control-plane-
+
+# Vérifier que le master passe en "Ready"
+watch -n 1 kubectl get nodes</pre>
+    <div class="why">
+        <strong>📖 Pourquoi Flannel ?</strong> Flannel crée un overlay réseau (VXLAN) entre les nœuds, attribuant une IP unique à chaque Pod, même sur des workers différents. Il est léger et facile à installer.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>10. Rejoindre les workers</h2>
+
+    <!-- Schéma 3 : Join (corrigé) -->
+    <div class="schema-container">
+        <h3>📊 Rejoindre les workers au cluster</h3>
+        <div class="mermaid">
+            sequenceDiagram
+                participant Master as k8s01 (Master)
+                participant W1 as k8s01-worker1
+                participant W2 as k8s01-worker2
+
+                Master->>Master: kubeadm token create
+                Master->>W1: kubeadm join &lt;token&gt;
+                Master->>W2: kubeadm join &lt;token&gt;
+                W1->>Master: Demande CSR
+                W2->>Master: Demande CSR
+                Master->>W1: Certificat approuvé
+                Master->>W2: Certificat approuvé
+                W1-->>Master: Ready
+                W2-->>Master: Ready
+        </div>
+        <p style="font-size:13px; color:#4a5f7a; margin-top:6px;">
+            🔑 Les workers s’authentifient via un <strong>token</strong> et reçoivent un certificat signé par le master.
+        </p>
+    </div>
+
+    <p>Sur le master, générez la commande de join (si le token a expiré).</p>
+    <pre>kubeadm token create --print-join-command</pre>
+    <p>Puis, sur <strong>chaque worker</strong>, exécutez la commande copiée :</p>
+    <pre>kubeadm join 192.168.0.103:6443 --token &lt;token&gt; --discovery-token-ca-cert-hash sha256:&lt;hash&gt;</pre>
+    <p>Sur le master, vérifiez l'arrivée des workers :</p>
+    <pre>kubectl get nodes
+# Sortie :
+# NAME                 STATUS   ROLES           AGE
+# k8s01                Ready    control-plane   5m
+# k8s01-worker1        Ready    worker          1m
+# k8s01-worker2        Ready    worker          1m</pre>
+
+    <!-- ============================================================ -->
+    <h2>11. Installation du Dashboard (facultatif)</h2>
+    <p>Le Dashboard offre une interface graphique pour visualiser le cluster.</p>
+
+    <!-- Schéma 4 : Dashboard (corrigé) -->
+    <div class="schema-container">
+        <h3>📊 Accès au Dashboard</h3>
+        <div class="mermaid">
+            graph LR
+                User[👤 Utilisateur]
+                Proxy[kubectl proxy<br>Port 8001]
+                Dash[📊 Dashboard<br>Pod dans kube-system]
+
+                User -->|SSH Tunnel<br>localhost:8001| Proxy
+                Proxy -->|API Server| Dash
+        </div>
+        <p style="font-size:13px; color:#4a5f7a; margin-top:6px;">
+            🔐 Le proxy local redirige le trafic vers l’API Server, qui sert le Dashboard.
+        </p>
+    </div>
+
+    <p><strong>Étape 1 :</strong> Installer le Dashboard</p>
+    <pre>kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml</pre>
+
+    <p><strong>Étape 2 :</strong> Créer un fichier YAML pour l'utilisateur admin</p>
+    <pre># Créer le fichier dashboard-admin.yaml
+nano dashboard-admin.yaml</pre>
+
+    <p><strong>Contenu du fichier <code>dashboard-admin.yaml</code> :</strong></p>
+    <pre>apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: admin-user
+  namespace: kubernetes-dashboard
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: admin-user
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+- kind: ServiceAccount
+  name: admin-user
+  namespace: kubernetes-dashboard</pre>
+
+    <p><strong>Étape 3 :</strong> Appliquer le fichier et générer le token</p>
+    <pre># Appliquer le fichier YAML
+kubectl apply -f dashboard-admin.yaml
+
+# Générer le token de connexion
+kubectl -n kubernetes-dashboard create token admin-user
+
+# Lancer le proxy
+kubectl proxy &
+
+# Depuis votre poste, ouvrir un tunnel SSH (exemple) :
+# ssh -L localhost:8001:127.0.0.1:8001 root@192.168.0.103
+
+# Accéder au Dashboard via :
+# http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/</pre>
+
+    <div class="why">
+        <strong>📖 Pourquoi le Dashboard ?</strong> Il permet de visualiser les ressources, consulter les logs et gérer le cluster sans utiliser <code>kubectl</code>. C’est un outil précieux pour les administrateurs et les développeurs.
+    </div>
+
+    <p>💡 <strong>Important :</strong> Le token généré est valable uniquement pour la session en cours. Vous pouvez le régénérer à tout moment avec <code>kubectl -n kubernetes-dashboard create token admin-user</code>.</p>
+
+    <!-- ============================================================ -->
+    <h2>12. Test final : déployer une application</h2>
+    <p>Vérifiez que tout fonctionne en déployant Nginx.</p>
+    <pre># Créer un déploiement
+kubectl create deployment test-nginx --image=nginx:alpine
+
+# Exposer via un service NodePort
+kubectl expose deployment test-nginx --port=80 --type=NodePort
+
+# Récupérer le NodePort
+kubectl get svc test-nginx
+
+# Tester (exemple avec NodePort 30001)
+curl http://192.168.0.104:30001</pre>
+    <div class="output"># Sortie attendue : page HTML de Nginx (Welcome to nginx!)</div>
+
+    <!-- ============================================================ -->
+    <h2>13. Diagnostic des erreurs courantes</h2>
+    <ul>
+        <li><strong>❌ "The connection to the server localhost:8080 was refused"</strong> → <code>export KUBECONFIG=/etc/kubernetes/admin.conf</code></li>
+        <li><strong>❌ "ImagePullBackOff"</strong> → Vérifier la connectivité internet et Docker.</li>
+        <li><strong>❌ "cni plugin not initialized"</strong> → Flannel n'est pas installé ou pas prêt.</li>
+        <li><strong>❌ Token expired</strong> → <code>kubeadm token create --print-join-command</code></li>
+        <li><strong>❌ Nodes NotReady</strong> → Vérifier les logs de Flannel : <code>kubectl get pods -n kube-flannel</code></li>
+        <li><strong>❌ Port déjà utilisé</strong> → <code>netstat -tulpn | grep 8001</code> puis tuer le processus.</li>
+    </ul>
+
+    <!-- ============================================================ -->
+    <h2>14. Glossaire des termes techniques</h2>
+    <div class="glossary">
+        <dl>
+            <dt>Control Plane</dt>
+            <dd>Ensemble des composants qui gèrent le cluster (API Server, etcd, Scheduler, Controller Manager).</dd>
+
+            <dt>etcd</dt>
+            <dd>Base de données clé-valeur distribuée qui stocke l'état du cluster.</dd>
+
+            <dt>kubelet</dt>
+            <dd>Agent qui s'exécute sur chaque nœud et gère les Pods (création, destruction).</dd>
+
+            <dt>CNI (Container Network Interface)</dt>
+            <dd>Plugin réseau qui attribue des IP aux Pods (ex: Flannel, Calico).</dd>
+
+            <dt>Pod</dt>
+            <dd>Unité de base de Kubernetes. Un ou plusieurs conteneurs partageant le réseau.</dd>
+
+            <dt>Deployment</dt>
+            <dd>Contrôleur qui gère le nombre de réplicas et les mises à jour (rolling update).</dd>
+
+            <dt>Service</dt>
+            <dd>Point d'accès stable vers un ensemble de Pods (ClusterIP, NodePort, LoadBalancer).</dd>
+
+            <dt>Taint / Toleration</dt>
+            <dd>Mécanisme pour restreindre les Pods sur certains nœuds (ex: master tainté).</dd>
+
+            <dt>NodePort</dt>
+            <dd>Type de Service qui expose un port statique (30000-32767) sur chaque nœud.</dd>
+        </dl>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2>15. Ressources et liens utiles</h2>
+    <ul>
+        <li><a href="https://kubernetes.io/fr/docs/" target="_blank">Documentation officielle Kubernetes</a></li>
+        <li><a href="https://kubernetes.io/fr/docs/setup/production-environment/tools/kubeadm/" target="_blank">Installation avec kubeadm</a></li>
+        <li><a href="https://kubernetes.io/fr/docs/tasks/access-application-cluster/web-ui-dashboard/" target="_blank">Dashboard Kubernetes</a></li>
+        <li><a href="https://github.com/flannel-io/flannel" target="_blank">Flannel – CNI</a></li>
+    </ul>
+
+    <div class="footer">
+        TP réalisé dans le cadre de la formation Kubernetes – Version pédagogique avec schémas explicatifs
+    </div>
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+            background: '#ffffff',
+            primaryColor: '#1e6fd9',
+            primaryTextColor: '#0f1e3a',
+            primaryBorderColor: '#0f1e3a',
+            lineColor: '#1a2b4c',
+            secondaryColor: '#f0f6fd',
+            tertiaryColor: '#e9eff7',
+            fontFamily: 'Segoe UI, sans-serif'
+        }
+    });
+</script>
+</body>
+</html>
